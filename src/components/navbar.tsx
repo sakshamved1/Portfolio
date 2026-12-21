@@ -3,29 +3,31 @@
 import React, { JSX, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FaBars } from 'react-icons/fa';
+import { FaBars, FaTimes } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { navlinks } from '@utils/constants';
 
 type Props = {
   href: string;
   title: string;
+  onSelect?: () => void;
 };
 
-const NavItem = ({ href, title }: Props): JSX.Element => {
+const NavItem = ({ href, title, onSelect }: Props): JSX.Element => {
   const pathname = usePathname();
+  const isActive = pathname === href;
   return (
-    <Link href={href}>
-      <li
-        className={`
-          px-5 py-2 pt-1 md:pt-4 md:px-4 md:text-center
-          ${pathname === href ? 'border-b-2 md:border-none' : ''} 
-          `}>
-        <p className="text-sm font-medium text-white/70 transition-colors hover:text-neon-cyan">
-          {title}
-        </p>
-      </li>
-    </Link>
+    <li>
+      <Link
+        href={href}
+        onClick={onSelect}
+        className={`block px-2 py-2.5 md:px-4 md:py-2 md:text-center text-sm font-medium transition-colors hover:text-neon-cyan ${
+          isActive ? 'text-neon-cyan' : 'text-white/70'
+        }`}
+      >
+        {title}
+      </Link>
+    </li>
   );
 };
 
@@ -77,27 +79,38 @@ const Navbar = (): JSX.Element => {
   return (
     <div
       className="sticky top-0 z-50 mx-auto w-full border-b border-white/10 bg-deep-bg/85 backdrop-blur-xl">
-      <nav className="block md:flex justify-between items-center h-20 px-5 md:px-10 lg:px-16">
-        <div className="flex justify-between">
+      <nav className="block min-h-20 md:flex md:h-20 md:items-center md:justify-between px-5 md:px-10 lg:px-16">
+        <div className="flex h-20 items-center justify-between">
           <div className='flex items-center gap-4'>
             <Link href="/" className="flex items-center justify-center rounded-full w-10 h-10 bg-neon-cyan text-black text-sm font-bold">
               SV
             </Link>
             <span className='hidden md:block text-base font-semibold leading-relaxed'>Saksham Ved</span>
           </div>
-          <div className="flex md:hidden items-center gap-2">
-            <ThemePullCord />
+          <div className="flex md:hidden items-center gap-3 h-full">
+            <div className="self-start">
+              <ThemePullCord />
+            </div>
             <button
               type="button"
-              className="text-white focus:outline-none"
+              aria-label="Toggle navigation menu"
+              aria-expanded={showMobileNav}
+              className="p-2 -mr-2 text-white focus:outline-none"
               onClick={() => setShowMobileNav(!showMobileNav)}>
-              <FaBars size={18} />
+              {showMobileNav ? <FaTimes size={18} /> : <FaBars size={18} />}
             </button>
           </div>
         </div>
-        <div className={showMobileNav ? 'block pt-3 transition-all' : 'hidden md:flex md:items-center md:gap-5'}>
-          <ul className="md:flex md:flex-row">
-            {navlinks.map((item, index) => <NavItem title={item.title} href={item.href} key={item.href + index} />)}
+        <div className={showMobileNav ? 'block border-t border-white/10 py-3 md:border-none md:py-0 md:flex md:items-center md:gap-5' : 'hidden md:flex md:items-center md:gap-5'}>
+          <ul className="flex flex-col gap-1 md:flex-row md:items-center md:gap-0">
+            {navlinks.map((item, index) => (
+              <NavItem
+                title={item.title}
+                href={item.href}
+                onSelect={() => setShowMobileNav(false)}
+                key={item.href + index}
+              />
+            ))}
           </ul>
           <div className="hidden md:block">
             <ThemePullCord />

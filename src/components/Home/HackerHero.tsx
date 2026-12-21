@@ -41,7 +41,7 @@ const HackerHero = () => {
                     </p>
                     <div className="mt-9 flex flex-col sm:flex-row gap-3">
                         <NeonButton variant="primary" onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}>View projects</NeonButton>
-                        <NeonButton variant="secondary" className="hero-resume-button inline-flex items-center gap-2" onClick={downloadResume}>
+                        <NeonButton variant="secondary" className="hero-resume-button inline-flex items-center gap-2 justify-center" onClick={downloadResume}>
                             Download resume
                         </NeonButton>
                     </div>
