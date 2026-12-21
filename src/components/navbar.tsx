@@ -16,12 +16,32 @@ type Props = {
 const NavItem = ({ href, title, onSelect }: Props): JSX.Element => {
   const pathname = usePathname();
   const isActive = pathname === href;
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === '/') {
+      if (href === '/') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.history.replaceState(null, '', '/');
+      } else if (href.startsWith('/#')) {
+        const targetId = href.slice(2);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+          window.history.replaceState(null, '', href);
+        }
+      }
+    }
+    onSelect?.();
+  };
+
   return (
     <li>
       <Link
         href={href}
-        onClick={onSelect}
-        className={`block px-2 py-2.5 md:px-4 md:py-2 md:text-center text-sm font-medium transition-colors hover:text-neon-cyan ${
+        onClick={handleClick}
+        className={`block w-full px-4 py-2.5 text-center text-sm font-medium transition-colors hover:text-neon-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan rounded-md ${
           isActive ? 'text-neon-cyan' : 'text-white/70'
         }`}
       >
@@ -102,7 +122,7 @@ const Navbar = (): JSX.Element => {
           </div>
         </div>
         <div className={showMobileNav ? 'block border-t border-white/10 py-3 md:border-none md:py-0 md:flex md:items-center md:gap-5' : 'hidden md:flex md:items-center md:gap-5'}>
-          <ul className="flex flex-col gap-1 md:flex-row md:items-center md:gap-0">
+          <ul className="flex flex-col items-center gap-1 md:flex-row md:items-center md:gap-0">
             {navlinks.map((item, index) => (
               <NavItem
                 title={item.title}

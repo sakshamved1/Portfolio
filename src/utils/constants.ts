@@ -3,18 +3,18 @@ const navlinks = [
     title: 'Home',
     href: '/'
   },
-  // {
-  //   title: 'Work',
-  //   href: '/work'
-  // },
-  // {
-  //   title: 'Projects',
-  //   href: '/projects'
-  // },
-  // {
-  //   title: 'Contact',
-  //   href: '/connect'
-  // }
+  {
+    title: 'About',
+    href: '/#about'
+  },
+  {
+    title: 'Projects',
+    href: '/#projects'
+  },
+  {
+    title: 'Contact',
+    href: '/#contact'
+  }
 ];
 
 const socialUrls = {

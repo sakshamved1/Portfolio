@@ -11,7 +11,7 @@ const stats = [
 
 const OriginStory = () => {
     return (
-        <section className="container mx-auto px-5 md:px-8 py-8 md:py-12">
+        <section id="about" className="container mx-auto px-5 md:px-8 py-8 md:py-12 scroll-mt-24">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}

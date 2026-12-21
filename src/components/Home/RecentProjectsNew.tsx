@@ -53,7 +53,7 @@ const RecentProjectsNew = () => {
     const active = projects.find((project) => project.id === activeProject) ?? projects[0];
 
     return (
-        <section id="projects" className="container mx-auto px-5 md:px-8 py-8 md:py-12">
+        <section id="projects" className="container mx-auto px-5 md:px-8 py-8 md:py-12 scroll-mt-24">
             <div className="border-t border-white/10 pt-8 md:pt-10">
                 <div className="mb-10 flex items-end justify-between gap-6">
                     <div>

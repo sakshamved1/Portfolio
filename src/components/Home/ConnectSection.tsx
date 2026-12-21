@@ -14,7 +14,7 @@ const ConnectSection = () => {
     };
 
     return (
-        <section id="contact" className="container mx-auto px-5 md:px-8 py-8 md:py-16">
+        <section id="contact" className="container mx-auto px-5 md:px-8 py-8 md:py-16 scroll-mt-24">
             <div className="rounded-[2rem] border border-neon-cyan/25 bg-neon-cyan p-6 md:p-12 text-black">
                 <div className="grid lg:grid-cols-[1fr_auto] items-end gap-8">
                     <div>
