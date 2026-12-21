@@ -26,7 +26,6 @@ export default function HomePage({ educations = [] }: Props) {
         <RecentWorkNew />
         <RecentProjectsNew />
         <AcademicLog educations={educations} />
-        {/* <PackageRegistry /> */}
         <SecurityClearance />
         <ConnectSection />
       </main>

@@ -62,7 +62,6 @@ export const metadata: Metadata = {
         alt: "Saksham Ved Profile",
       },
     ],
-    // site: "@sakshamved",
   },
   // Basic meta tags for SEO
   robots: {
