@@ -1,0 +1,20 @@
+[
+  {
+    "position": "MCA Student",
+    "name": "Parul Institute of Engineering and Technology",
+    "companyLogo": "",
+    "startDate": "2025",
+    "endDate": "2027",
+    "skills": [
+      "MERN Stack",
+      "Python",
+      "REST APIs",
+      "Generative AI"
+    ],
+    "responsibilities": [
+      "Pursuing advanced study in computer applications.",
+      "Building full-stack MERN and AI-assisted software projects.",
+      "Contributing to team-based software engineering and hackathon prototypes."
+    ]
+  }
+]

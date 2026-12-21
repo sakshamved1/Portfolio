@@ -1,0 +1,34 @@
+[
+  {
+    "project_title": "Placify",
+    "image": "/images/projects/placify-preview.webp",
+    "github_url": "",
+    "live_or_demo_url": "https://placifyaii.netlify.app/",
+    "project_category": "Full Stack / AI",
+    "project_overview": "AI-powered placement platform processing 500+ student profiles and matching candidates with live Indian IT openings."
+  },
+  {
+    "project_title": "Inventra AI",
+    "image": "/images/projects/inventra-preview.webp",
+    "github_url": "",
+    "live_or_demo_url": "https://inventraaai.netlify.app/",
+    "project_category": "Full Stack / AI",
+    "project_overview": "Smart inventory platform with AI analytics, real-time stock monitoring, secure REST APIs, and role-based access control."
+  },
+  {
+    "project_title": "FasalNiti AI",
+    "image": "/images/projects/fasalniti-preview.png",
+    "github_url": "",
+    "live_or_demo_url": "https://fasal-niti-for-farmers.vercel.app/",
+    "project_category": "Full Stack / AI",
+    "project_overview": "Agricultural decision-support platform covering mandi prices, logistics, storage, buyer negotiation, and crop quality analysis."
+  },
+  {
+    "project_title": "ShipYard",
+    "image": "/images/projects/shipyard-preview.png",
+    "github_url": "",
+    "live_or_demo_url": "https://shipyardproject.vercel.app/",
+    "project_category": "Full Stack",
+    "project_overview": "Public feature request and roadmap portal with authentication, voting, Markdown discussions, and admin Kanban workflows."
+  }
+]
