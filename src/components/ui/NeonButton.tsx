@@ -17,7 +17,7 @@ export const NeonButton: React.FC<NeonButtonProps> = ({
     ...props
 }) => {
     const baseStyles =
-        "relative min-h-12 px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 overflow-hidden";
+        "relative inline-flex items-center justify-center min-h-12 px-6 py-3 rounded-full font-semibold text-sm text-center transition-all duration-300 overflow-hidden";
 
     const variants = {
         primary: "bg-neon-cyan border border-neon-cyan text-black hover:bg-white hover:border-white",
